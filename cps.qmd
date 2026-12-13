@@ -97,7 +97,7 @@ plt.show()
 
 The 4th and 8th interview are referred to as outgoing rotation groups. These groups are often given extra consideration in analysis because in these interviews, respondents are asked additional questions about work and income. So if you are doing an analysis that requires an individual's income, you may need to restrict your sample to just the outgoing rotation groups. If you are more interested in labor force status, then you don't need to restrict your sample.
 
-The variable MISH indicates the month-in-sample of the individual. For example, if MISH=1, then the individual is in their first month of being interviewed. If MISH=4, then the individual is in their fourth month of being interviewed and is part of an outgoing rotation group. If MISH=5, then the individual is in their fifth month of being interviewed and so on. If you want to restrict to outgoing rotation group, you need to restrict to MISH=4 or MISH=8.
+The variable MISH indicates the month-in-sample of the individual. For example, if MISH=1, then the individual is in their first month of being interviewed. If MISH=4, then the individual is in their fourth month of being interviewed and is part of an outgoing rotation group. If MISH=5, then the individual is in their fifth month of being interviewed and so on. If you want to restrict to the outgoing rotation group, you need to restrict to MISH=4 or MISH=8.
 
 ## Downloading the CPS 
 
@@ -154,7 +154,7 @@ styled_table = display_df.style.set_table_styles([
 display(styled_table)
 ```
 
-Let's compute the unemployment rate among these group of workers. The unemployment rate is defined as the number of unemployed individuals divided by the labor force. Remember from Chapter 1 that if you are not currently employed and not actively looking for work, then you are not part of the labor force. Before we compute the unemployment rate, let's first see how many individuals are in the labor force. We can do this by looking at the variable `LABFORCE`, which indicates whether an individual is in the labor force or not.
+Let's compute the unemployment rate among this group of workers. The unemployment rate is defined as the number of unemployed individuals divided by the labor force. Remember from Chapter 1 that if you are not currently employed and not actively looking for work, then you are not part of the labor force. Before we compute the unemployment rate, let's first see how many individuals are in the labor force. We can do this by looking at the variable `LABFORCE`, which indicates whether an individual is in the labor force or not.
 
 ```{python}
 #| echo: false
@@ -198,7 +198,7 @@ styled_freq_table = styled_freq_table.format({'Percentage': '{:.2f}%'})
 display(styled_freq_table)
 ```
 
-In the CPS, variables are generally coded numerically. To understand what the numbers represent, however, you need to use the codebook. This is where the labels for the numbers come from. The first thing you might notice is that a larger share of people are recorded as "Not in Universe". This implies the labor force status is not applicable for these individuals. This can happen for two reasons, basically. First, the CPS does ask about individuals who are under 16 years old, and these individuals are not part of the labor force. For these individuals, often the parents will fill out the survey on their behalf. For our purposes, let's restrict to individuals that are 16 years old or older. We can do this by restricting to individuals with `AGE>=16`. This restriction drops most of the 16,167 individuals who are "Not in Universe", but there remain a few left. In this case, these individuals should have been asked this question, but for some reason, they were not. This can happen for a variety of reasons, such as the individual refusing to answer the question or the interviewer making a mistake. For our purposes, we are going to drop these individuals from our analysis.
+In the CPS, variables are generally coded numerically. To understand what the numbers represent, however, you need to use the codebook. This is where the labels for the numbers come from. The first thing you might notice is that a large share of people are recorded as "Not in Universe". This implies the labor force status is not applicable for these individuals. This can happen for two reasons, basically. First, the CPS does ask about individuals who are under 16 years old, and these individuals are not part of the labor force. For these individuals, often the parents will fill out the survey on their behalf. For our purposes, let's restrict to individuals that are 16 years old or older. We can do this by restricting to individuals with `AGE>=16`. This restriction drops most of the 16,167 individuals who are "Not in Universe", but there remain a few left. In this case, these individuals should have been asked this question, but for some reason, they were not. This can happen for a variety of reasons, such as the individual refusing to answer the question or the interviewer making a mistake. For our purposes, we are going to drop these individuals from our analysis.
 
 ```{python}
 #| echo: false
@@ -305,10 +305,10 @@ The Not In Labor Force categories match what we saw before (19035+9190+3704=3192
 \begin{align}
 \text{Unemployment Rate} &= \frac{\text{Number of Unemployed}}{\text{Labor Force}} \\
 &= \frac{2031}{2031 + 46417} \\
-&= 4.4\%
+&= 4.2\%
 \end{align}
 
-You might see a slightly different unemployment rate reported in the news or on the BLS website. This is because the BLS uses a slightly different sample and also applies weights to the data to make it representative of the U.S. population. The weights are provided in the CPS data (`WTFINL`). The basic reason behind the weights is that the CPS purposely oversamples some populations. For example, imagine you want to understand the age distribution of a University, but also wanted to understand what fraction of seniors at a University have already found a job. You may want to oversample seniors to get a better estimate of this statistic. However, if you oversample seniors, then your sample will not be representative of the overall population. If you take the average age, then it will be biased upwards because seniors are older. To correct for this, you would apply weights to the data so that seniors are weighted less and other groups are weighted more. This is the basic idea behind weights in survey data. Weights are often provided in survey data to make the sample representative of the population. For our purposes, the weights will not actually make too much of a difference and would complicate the analysis, so we will ignore them for now.
+You might see a slightly different unemployment rate reported in the news or on the BLS website. This is because the BLS uses a slightly different sample and also applies weights to the data to make it representative of the U.S. population. The weights are provided in the CPS data (`WTFINL`). The basic reason behind the weights is that the CPS purposely oversamples some populations. For example, imagine you want to understand the age distribution of a university, but also wanted to understand what fraction of seniors at a university have already found a job. You may want to oversample seniors to get a better estimate of this statistic. However, if you oversample seniors, then your sample will not be representative of the overall population. If you take the average age, then it will be biased upwards because seniors are older. To correct for this, you would apply weights to the data so that seniors are weighted less and other groups are weighted more. This is the basic idea behind weights in survey data. Weights are often provided in survey data to make the sample representative of the population. For our purposes, the weights will not actually make too much of a difference and would complicate the analysis, so we will ignore them for now.
 
 ::: {.callout-warning title="AI for Data Analysis"}
 AI is undoubtedly an extremely useful tool for data analysis. Much of the code written to clean and organize data is fairly simple and has been performed thousands of times before by many different people. This makes it ideal for AI to help generate code snippets and explanations. 
@@ -380,7 +380,7 @@ Next, we are going to study earnings. As discussed before, earnings information 
 
 First, because earnings information is only asked in the outgoing rotation group, many people have a numeric code that indicates that they were not asked this question. The variable we will be using is `EARNWEEK2`, which indicates the total earnings in the past week. If you use earlier versions of the CPS, we could have used `EARNWEEK`, which is similar. The only difference between these two variables is that `EARNWEEK2` rounds numbers to preserve confidentiality of the respondent. This was introduced in April 2023. If you are using data from before this date, you should just use `EARNWEEK`.
 
-If you go to the codebook for `EARNWEEK2`, you will see that there are a number of numeric codes that indicate the respondent was not asked this question. For example, the codebook reports that `EARNWEEK2=999999.99`, indicates that the person is not in universe for this question. 
+If you go to the codebook for `EARNWEEK2`, you will see that there are a number of numeric codes that indicate the respondent was not asked this question. For example, the codebook reports that `EARNWEEK2=999999.99` indicates that the person is not in universe for this question. 
 
 ```{python}
 #| echo: false
@@ -459,7 +459,7 @@ styled_earnings_summary = earnings_summary.style.set_table_styles([
 display(styled_earnings_summary)
 ```
 
-This table gives us a sense of the distribution of weekly earnings among workers in our sample. The median weekly earnings is $1,076.00. Assuming a 52-week year, this implies median annual earnings of about $55,952. The average is quite a bit higher at $1,464.58. This is common in earnings data, which tends to be right-skewed. When there are some really large value, this will pull the average up, while the median doesn't depend on the magnitude of the values, just their rank.
+This table gives us a sense of the distribution of weekly earnings among workers in our sample. The median weekly earnings is $1,076.00. Assuming a 52-week year, this implies median annual earnings of about $55,952. The average is quite a bit higher at $1,464.58. This is common in earnings data, which tends to be right-skewed. When there are some really large values, this will pull the average up, while the median doesn't depend on the magnitude of the values, just their rank.
 
 To see this clearly, imagine we had only 5 workers with weekly earnings of $500, $500, $1000, $1,500, and $1,500. In this example, both the mean and median are $1,000. Now imagine the 5th worker sees an increase in their weekly earnings, growing all the way to $10,000. This has no impact on the median, which remains $1,000. However, the mean increases to $2,700. 
 
@@ -498,7 +498,7 @@ plt.show()
 
 This distribution has a long right tail, which is typical of earnings data. The mean is pulled up by the high earners, while the median is more representative of a typical worker's earnings. One thing you might notice is that there seems to be a spike just below $8,000 a week. It seems unlikely that so many people would have exactly that amount of earnings. Additionally, it is surprising that there is basically no one with earnings between $5,000 and $7,000. What is going on here?
 
-If you look carefully in the data, you will find that there are a non-negligible fraction of individuals with weekly earnings reported as exactly equal to $7,785.88. But wasn't this supposed to be a rounded earnings variable? The reason this is not rounded is because these individuals earnings have been top-coded. For earnings above a certain amount, there are concerns that the individual would be identifiable based on their earnings. Therefore, to preserve confidentiality, the CPS top-codes earnings at a certain level. For 2025, the Census top-codes the top 3 percent of earners and sets the value of their weekly earnings to the average earnings of the top 3 percent of earners.
+If you look carefully in the data, you will find that there are a non-negligible fraction of individuals with weekly earnings reported as exactly equal to $7,785.88. But wasn't this supposed to be a rounded earnings variable? The reason this is not rounded is because these individuals' earnings have been top-coded. For earnings above a certain amount, there are concerns that the individual would be identifiable based on their earnings. Therefore, to preserve confidentiality, the CPS top-codes earnings at a certain level. For 2025, the Census top-codes the top 3 percent of earners and sets the value of their weekly earnings to the average earnings of the top 3 percent of earners.
 
 If you look even more closely at the data, you'll find that the largest value that is not top-coded is $4,300. So if you make more than $4,300 a week, that implies you are in the top 3 percent of earners. Among individuals that make more than $4,300 a week, the average is $7,785.88. This is why there is a spike at this value because anyone with earnings above $4,300 is recorded as having earnings of $7,785.88.
 

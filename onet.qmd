@@ -28,7 +28,7 @@ We are going to focus on the second work activity **Getting Information**. O\*NE
 
 ![How Important is Getting Information](/images/onet_images/onet1.png){width=70%}
 
-When we turn to the raw data, we will see that this information will be coded as a numeric variable. If you select not important, than that will be represented by a 1. If you select 5 that will be treated as extremely important. This format for scoring is extremely common in survey questions and is often referred to as a Likert scale (named after its inventor Rensis Likert).
+When we turn to the raw data, we will see that this information will be coded as a numeric variable. If you select not important, then that will be represented by a 1. If you select 5 that will be treated as extremely important. This format for scoring is extremely common in survey questions and is often referred to as a Likert scale (named after its inventor Rensis Likert).
 
 Now, if you choose anything besides "Not Important", you will then be asked another question. 
 
@@ -36,7 +36,7 @@ Now, if you choose anything besides "Not Important", you will then be asked anot
 
 This is referred to as the **Level** question. This is also coded as a numeric variable in the raw data, with higher numbers indicating a higher level of complexity. So when we go to the raw data next, we should keep these questions in mind. Unlike the online data, the raw data files will allow us to see exactly how individuals answered these questions. 
 
-The information below comes from a file named "Work Activities". The way I downloaded the data is through going to the O\*NET database website here: https://www.onetcenter.org/database.html. This website allows you to download the entire O\*NET database. Like mentioned before, this is a lot of files. You may not need all of these files. You can download individual files by going to O\*NET online and searching O\*NET data tab at the top of the site. 
+The information below comes from a file named "Work Activities". The way I downloaded the data is through going to the O\*NET database website here: https://www.onetcenter.org/database.html. This website allows you to download the entire O\*NET database. Like mentioned before, this is a lot of files. You may not need all of these files. You can download individual files by going to O\*NET online and searching the O\*NET data tab at the top of the site. 
 
 Let's get a list of the different variables in the Work Activities file.
 
@@ -84,7 +84,7 @@ print(f"Element ID: {first_element_id}")
 print(f"Element Name: {first_element_name}")
 ```
 
-So the code associated with our Getting Information question is 4.A.1.a.1. However, there are actually two Getting Information questions. One is about the importance of getting information. The other is about the level of complexity of getting information. These questions actually have the same Element ID, but whether you are considering the importance or level question is given by the variable Scaled ID. This variable is either equal to "IM" for the importance questions or "LV" for the level questions. Let's get a frequency table of IM vs. LV in the dataset.
+So the code associated with our Getting Information question is 4.A.1.a.1. However, there are actually two Getting Information questions. One is about the importance of getting information. The other is about the level of complexity of getting information. These questions actually have the same Element ID, but whether you are considering the importance or level question is given by the variable Scale ID. This variable is either equal to "IM" for the importance questions or "LV" for the level questions. Let's get a frequency table of IM vs. LV in the dataset.
 
 ```{python}
 #| echo: false
@@ -254,9 +254,9 @@ styled_html += """
 HTML(styled_html)
 ```
 
-Reminder, this question asked on a scale of 1 to 5, how important it is to get information in this job. As you can see the average across all occupation is 4.22, which indicates getting information on average is very important in many jobs. Even the 10th percentile, getting information is around 3.7, indicating it is still close to very important.
+Reminder, this question asked on a scale of 1 to 5, how important it is to get information in this job. As you can see the average across all occupations is 4.22, which indicates getting information on average is very important in many jobs. Even at the 10th percentile, getting information is around 3.7, indicating it is still close to very important.
 
-One question we should ask ourselves is: how many people are actually answering this question. This is given by the variable N in the dataset. Each value tells us how many incumbent workers responded to this question. Let's create a histogram of N across occupations so we can better understand the source of our information.
+One question we should ask ourselves is: how many people are actually answering this question? This is given by the variable N in the dataset. Each value tells us how many incumbent workers responded to this question. Let's create a histogram of N across occupations so we can better understand the source of our information.
 
 ```{python}
 #| echo: false
@@ -341,7 +341,7 @@ styled_html += """
 HTML(styled_html)
 ```
 
-One small aside to note here. You will notice that two of the top 5 work activities involve information. For a security guard, this is likely a physical task. They have to go to a place to record the information. Now, you may have seen headlines that reports X percent of jobs can be done by AI. Getting information is a task that AI can do very well. But it is fundamentally different than the type of information that security guards retrieve and document. In other words, within a given task or work activity, there is likely a lot of variation in exactly what that means. However, methods that don't take into account the context of the occupation may falsely label security guards as likely to be replaced by AI. 
+One small aside to note here. You will notice that two of the top 5 work activities involve information. For a security guard, this is likely a physical task. They have to go to a place to record the information. Now, you may have seen headlines that report X percent of jobs can be done by AI. Getting information is a task that AI can do very well. But it is fundamentally different than the type of information that security guards retrieve and document. In other words, within a given task or work activity, there is likely a lot of variation in exactly what that means. However, methods that don't take into account the context of the occupation may falsely label security guards as likely to be replaced by AI. 
 
 What might also be informative is to see the work activities that security guards deem the least important in their jobs.
 
@@ -402,7 +402,7 @@ styled_html_lowest += """
 HTML(styled_html_lowest)
 ``` 
 
-Now, this only scratches the surface of what O\*NET provides, but it gives us a starting point. If we are interested in how future technology may impact security guards, we can think about the work activities they perform. How do we think these work activities will be replaced (or augmented) by technology in the future. 
+Now, this only scratches the surface of what O\*NET provides, but it gives us a starting point. If we are interested in how future technology may impact security guards, we can think about the work activities they perform. How do we think these work activities will be replaced (or augmented) by technology in the future? 
 
 
 
